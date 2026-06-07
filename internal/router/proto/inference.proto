@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package inference;
+
+option go_package = "github.com/parth-bhadra/gpu-infer-scheduler/internal/router/proto";
+
+service InferenceRouter {
+  rpc Infer(InferRequest) returns (InferResponse);
+  rpc InferStream(InferRequest) returns (stream InferChunk);
+  rpc HealthCheck(HealthRequest) returns (HealthResponse);
+}
+
+message InferRequest {
+  string model = 1;
+  string prompt = 2;
+  int32 max_tokens = 3;
+  float temperature = 4;
+}
+
+message InferResponse {
+  string text = 1;
+  int32 tokens_used = 2;
+  float latency_ms = 3;
+  string served_by = 4;
+}
+
+message InferChunk {
+  string text = 1;
+  bool done = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool healthy = 1;
+  int32 active_backends = 2;
+  map<string, string> backend_status = 3;
+}

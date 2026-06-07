@@ -1,0 +1,19 @@
+apiVersion: inference.gpu-scheduler.io/v1alpha1
+kind: InferenceJob
+metadata:
+  name: llama3-7b-serving
+  namespace: default
+spec:
+  model:
+    name: llama3-7b
+    vramRequired: "14Gi"
+    computeTier: "high"
+    image: "ghcr.io/parth-bhadra/llama3-inference:latest"
+  replicas: 2
+  preemptible: false
+  priority: 10
+  slo:
+    maxLatencyP99: "200ms"
+    minThroughput: "50qps"
+  routing:
+    strategy: "latency-aware"

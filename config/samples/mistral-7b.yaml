@@ -1,0 +1,19 @@
+apiVersion: inference.gpu-scheduler.io/v1alpha1
+kind: InferenceJob
+metadata:
+  name: mistral-7b-batch
+  namespace: default
+spec:
+  model:
+    name: mistral-7b
+    vramRequired: "14Gi"
+    computeTier: "medium"
+    image: "ghcr.io/parth-bhadra/mistral-inference:latest"
+  replicas: 1
+  preemptible: true
+  priority: 5
+  slo:
+    maxLatencyP99: "500ms"
+    minThroughput: "20qps"
+  routing:
+    strategy: "least-loaded"
